@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Aviation Vocabulary</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#030b16;--surface:#0d1b2a;--surface2:#162436;
+  --accent:#00c8ff;--gold:#fbbf24;--green:#22c55e;
+  --white:#f0f8ff;--dim:rgba(240,248,255,.5);--border:rgba(0,200,255,.15);
+}
+body{background:var(--navy);font-family:'Sarabun',sans-serif;color:var(--white);
+  height:100vh;overflow:hidden;display:flex;flex-direction:column}
+
+/* ── HEADER ── */
+header{background:rgba(3,11,22,.95);border-bottom:1px solid var(--border);
+  padding:10px 24px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.logo{font-family:'Bebas Neue';font-size:26px;letter-spacing:.1em;
+  background:linear-gradient(90deg,var(--accent),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.prog-wrap{flex:1;max-width:360px;margin:0 20px}
+.prog-label{font-size:12px;color:var(--dim);letter-spacing:.08em;margin-bottom:4px}
+.prog-track{height:5px;background:rgba(255,255,255,.08);border-radius:3px}
+.prog-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .4s}
+/* Bank counter */
+.bank-counter{
+  display:flex;align-items:center;gap:8px;
+  padding:6px 14px;border-radius:20px;
+  background:rgba(0,200,255,.08);border:1px solid var(--border);
+  cursor:pointer;transition:all .2s;
+}
+.bank-counter:hover{background:rgba(0,200,255,.15)}
+.bank-count{font-family:'Bebas Neue';font-size:22px;color:var(--accent);line-height:1}
+.bank-label{font-size:11px;color:var(--dim);letter-spacing:.06em}
+
+/* ── MAIN ── */
+main{flex:1;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+
+/* ── LEFT PANEL ── */
+.scene-panel{border-right:1px solid var(--border);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:16px 20px;gap:12px;position:relative;overflow:hidden}
+.scene-num{position:absolute;top:12px;left:16px;
+  font-family:'Bebas Neue';font-size:14px;letter-spacing:.1em;color:rgba(0,200,255,.35)}
+.scene-illus{width:clamp(130px,20vw,190px);height:clamp(100px,15vw,145px);
+  display:flex;align-items:center;justify-content:center;transition:all .4s}
+.scene-illus svg{width:100%;height:100%;filter:drop-shadow(0 4px 14px rgba(0,200,255,.2));border-radius:10px}
+.scene-context{font-size:clamp(12px,1.6vw,15px);color:var(--dim);text-align:center;
+  letter-spacing:.05em;background:rgba(0,200,255,.06);border:1px solid var(--border);
+  padding:5px 14px;border-radius:20px}
+.sentence-box{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  border-radius:12px;padding:14px 16px;
+  font-size:clamp(14px,2vw,20px);line-height:2.1;color:rgba(240,248,255,.75);text-align:center}
+.sentence-box .hl{color:var(--gold);font-weight:700;background:rgba(251,191,36,.1);padding:1px 5px;border-radius:4px}
+.sentence-box .hl-now{color:var(--accent);font-weight:800;background:rgba(0,200,255,.15);
+  padding:2px 7px;border-radius:4px;border-bottom:2px solid var(--accent);
+  animation:pulse-hl .5s ease}
+@keyframes pulse-hl{0%{background:rgba(0,200,255,.4)}100%{background:rgba(0,200,255,.15)}}
+
+/* ── RIGHT PANEL ── */
+.vocab-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:16px 20px;gap:10px;position:relative}
+
+/* Vocab card */
+.vocab-card{
+  width:100%;background:linear-gradient(135deg,rgba(0,200,255,.09),rgba(0,200,255,.03));
+  border:1px solid rgba(0,200,255,.3);border-radius:16px;
+  padding:18px 22px;position:relative;
+  animation:card-pop .4s cubic-bezier(.34,1.56,.64,1);
+  transition:all .3s;
+}
+@keyframes card-pop{from{transform:scale(.75) translateY(12px);opacity:0}to{transform:scale(1);opacity:1}}
+.vc-num{font-family:'Bebas Neue';font-size:44px;
+  background:linear-gradient(135deg,var(--accent),#fff);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;margin-bottom:4px}
+.vc-en{font-family:'Inter';font-size:clamp(20px,3vw,32px);font-weight:800;color:var(--white);line-height:1.2;margin-bottom:6px}
+.vc-th{font-size:clamp(16px,2.3vw,24px);color:var(--gold);font-weight:700;
+  animation:fade-in .4s ease;margin-bottom:6px}
+@keyframes fade-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.vc-eg{font-size:clamp(12px,1.6vw,15px);color:rgba(240,248,255,.55);font-style:italic;line-height:1.6;margin-top:4px}
+.vc-eg.show{animation:fade-in .4s ease}
+
+/* Fly-to-bank animation */
+.fly-card{
+  position:fixed;border-radius:10px;background:rgba(0,200,255,.15);
+  border:1px solid var(--accent);z-index:500;pointer-events:none;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Inter';font-size:13px;font-weight:700;color:var(--accent);
+  transition:all .6s cubic-bezier(.4,0,.2,1);
+  padding:6px 14px;white-space:nowrap;
+}
+
+/* ── REVIEW OVERLAY ── */
+#reviewOverlay{
+  display:none;position:fixed;inset:0;z-index:200;
+  background:var(--navy);
+  flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:40px;
+  animation:zoom-in .6s cubic-bezier(.34,1.2,.64,1);
+}
+@keyframes zoom-in{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+#reviewOverlay.show{display:flex}
+.review-title{font-family:'Bebas Neue';font-size:clamp(28px,5vw,52px);letter-spacing:.06em;
+  background:linear-gradient(135deg,var(--accent),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.review-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%;max-width:900px}
+.review-tag{
+  padding:8px 10px;border-radius:8px;text-align:center;
+  background:rgba(0,200,255,.07);border:1px solid rgba(0,200,255,.2);
+  opacity:0;animation:tag-appear .3s ease forwards;
+}
+.review-tag .rt-num{font-family:'Bebas Neue';font-size:16px;color:var(--accent);line-height:1}
+.review-tag .rt-en{font-size:clamp(11px,1.3vw,13px);font-weight:700;color:var(--white);line-height:1.3;margin-top:2px}
+.review-tag .rt-th{font-size:clamp(10px,1.2vw,12px);color:var(--gold);margin-top:1px}
+@keyframes tag-appear{from{opacity:0;transform:translateY(8px) scale(.9)}to{opacity:1;transform:none}}
+.review-btn{padding:12px 36px;border-radius:8px;background:linear-gradient(90deg,var(--accent),#0096c7);
+  color:#fff;font-family:'Inter';font-size:14px;font-weight:700;border:none;cursor:pointer;
+  letter-spacing:.08em;touch-action:manipulation;box-shadow:0 0 24px rgba(0,200,255,.3)}
+
+/* ── COVER OVERLAY ── */
+#coverOverlay{position:fixed;inset:0;z-index:200;background:var(--navy);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:48px;text-align:center}
+.cover-tag{font-family:'Inter';font-size:12px;letter-spacing:.28em;color:var(--accent);
+  display:flex;align-items:center;gap:10px}
+.cover-tag::before,.cover-tag::after{content:'';flex:0 0 28px;height:1px;background:var(--accent)}
+.cover-plane{font-size:clamp(56px,10vw,90px);filter:drop-shadow(0 0 24px rgba(0,200,255,.4));
+  animation:hover-plane 3s ease-in-out infinite}
+@keyframes hover-plane{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.cover-title{font-family:'Bebas Neue';font-size:clamp(42px,7vw,76px);line-height:1.1;letter-spacing:.04em;padding-bottom:4px}
+.cover-title .t1{display:block;background:linear-gradient(135deg,#00c8ff,#fff);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:4px}
+.cover-title .t2{display:block;color:var(--gold)}
+.cover-sub{font-size:clamp(13px,1.7vw,17px);color:rgba(240,248,255,.55);line-height:1.8}
+.cover-stats{display:flex;gap:0;border:1px solid rgba(0,200,255,.2);border-radius:6px;overflow:hidden}
+.cover-stat{padding:12px 24px;text-align:center;border-right:1px solid rgba(0,200,255,.12);background:rgba(0,200,255,.05)}
+.cover-stat:last-child{border-right:none}
+.cover-stat-n{font-family:'Bebas Neue';font-size:30px;color:var(--accent);line-height:1}
+.cover-stat-l{font-size:11px;color:var(--dim);letter-spacing:.08em;margin-top:2px}
+.cover-start{padding:13px 40px;border-radius:8px;background:linear-gradient(90deg,var(--accent),#0096c7);
+  color:#fff;font-family:'Inter';font-size:14px;font-weight:700;letter-spacing:.08em;
+  border:none;cursor:pointer;box-shadow:0 0 28px rgba(0,200,255,.35);
+  animation:pulse-btn 2.5s ease-in-out infinite;touch-action:manipulation}
+@keyframes pulse-btn{0%,100%{box-shadow:0 0 28px rgba(0,200,255,.35)}50%{box-shadow:0 0 44px rgba(0,200,255,.6)}}
+
+/* ── THANK YOU OVERLAY ── */
+#thanksOverlay{display:none;position:fixed;inset:0;z-index:300;background:var(--navy);
+  flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:48px;text-align:center}
+#thanksOverlay.show{display:flex;animation:zoom-in .6s ease}
+.thanks-plane{font-size:clamp(56px,10vw,90px);animation:fly-away 3s ease-in-out infinite}
+@keyframes fly-away{0%{transform:translateX(-20px) translateY(0) rotate(-5deg)}50%{transform:translateX(20px) translateY(-15px) rotate(5deg)}100%{transform:translateX(-20px) translateY(0) rotate(-5deg)}}
+.thanks-title{font-family:'Bebas Neue';font-size:clamp(42px,7vw,76px);letter-spacing:.04em;padding-bottom:4px;
+  background:linear-gradient(135deg,var(--accent),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.thanks-sub{font-size:clamp(14px,2vw,20px);color:rgba(240,248,255,.6);line-height:1.8;font-family:'Sarabun';font-weight:500}
+.thanks-tagline{font-size:clamp(13px,1.7vw,17px);color:var(--accent);letter-spacing:.08em;font-family:'Inter';font-weight:600}
+.thanks-restart{padding:12px 36px;border-radius:8px;background:rgba(0,200,255,.1);
+  color:var(--accent);font-family:'Inter';font-size:14px;font-weight:700;letter-spacing:.06em;
+  border:1px solid rgba(0,200,255,.3);cursor:pointer;touch-action:manipulation;margin-top:8px}
+
+/* ── NAV ── */
+.nav-bar{position:fixed;bottom:0;left:0;right:0;height:50px;
+  background:rgba(3,11,22,.95);border-top:1px solid var(--border);
+  padding:0 24px;display:flex;align-items:center;justify-content:center;gap:14px;z-index:100}
+.nav-btn{padding:8px 24px;border-radius:7px;border:none;cursor:pointer;
+  font-family:'Inter';font-size:14px;font-weight:700;letter-spacing:.06em;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:all .2s}
+.btn-prev{background:rgba(255,255,255,.08);color:var(--dim);border:1px solid rgba(255,255,255,.12)}
+.btn-next{background:linear-gradient(90deg,var(--accent),#0096c7);color:#fff;
+  box-shadow:0 0 18px rgba(0,200,255,.3)}
+.step-info{font-size:12px;color:var(--dim);letter-spacing:.08em;min-width:80px;text-align:center}
+main{margin-bottom:50px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">✈ Aviation Vocab</div>
+  <div class="prog-wrap">
+    <div class="prog-label">PROGRESS — <span id="vocabDone">0</span>/25</div>
+    <div class="prog-track"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+  </div>
+  <div class="bank-counter" id="bankCounter" onclick="openReview()">
+    <div class="bank-count" id="bankCount">0</div>
+    <div class="bank-label">/ 25 WORDS</div>
+    <div style="font-size:16px">📚</div>
+  </div>
+</header>
+
+<main>
+  <div class="scene-panel">
+    <div class="scene-num" id="sceneNum">SCENE 01/13</div>
+    <div class="scene-illus" id="sceneIllus"></div>
+    <div class="scene-context" id="sceneCtx"></div>
+    <div class="sentence-box" id="sentenceBox"></div>
+  </div>
+  <div class="vocab-panel" id="vocabPanel"></div>
+</main>
+
+<!-- COVER -->
+<div id="coverOverlay">
+  <div class="cover-tag">AVIATION ENGLISH</div>
+  <div class="cover-plane">✈️</div>
+  <div class="cover-title"><span class="t1">25 คำศัพท์</span><span class="t2">การบิน</span></div>
+  <div class="cover-sub">เรียนคำศัพท์ภาษาอังกฤษที่ใช้จริง<br>ผ่าน 13 บทสนทนาในสนามบินและบนเครื่องบิน</div>
+  <div class="cover-stats">
+    <div class="cover-stat"><div class="cover-stat-n">25</div><div class="cover-stat-l">คำศัพท์</div></div>
+    <div class="cover-stat"><div class="cover-stat-n">13</div><div class="cover-stat-l">บทสนทนา</div></div>
+    <div class="cover-stat"><div class="cover-stat-n">✈</div><div class="cover-stat-l">Aviation</div></div>
+  </div>
+  <button class="cover-start" id="coverBtn">เริ่มเรียน →</button>
+</div>
+
+<!-- REVIEW -->
+<div id="reviewOverlay">
+  <div class="review-title">📚 คำศัพท์ทั้งหมด</div>
+  <div class="review-grid" id="reviewGrid"></div>
+  <button class="review-btn" id="reviewNextBtn">ถัดไป →</button>
+</div>
+
+<!-- THANKS -->
+<div id="thanksOverlay">
+  <div class="thanks-plane">✈️</div>
+  <div class="thanks-title">Thank You!</div>
+  <div class="thanks-sub">ขอบคุณที่เรียนรู้คำศัพท์การบินด้วยกัน<br>คุณได้เรียนรู้ครบ <strong style="color:var(--accent)">25 คำ</strong> แล้ว!</div>
+  <div class="thanks-tagline">HAVE A PLEASANT JOURNEY ✈</div>
+  <button class="thanks-restart" onclick="restart()">↺ เริ่มใหม่</button>
+</div>
+
+<div class="nav-bar">
+  <button class="nav-btn btn-prev" id="prevBtn">← ย้อนกลับ</button>
+  <div class="step-info" id="stepInfo">ฉาก 1/13</div>
+  <button class="nav-btn btn-next" id="nextBtn">ถัดไป →</button>
+</div>
+
+<script>
+const ALL_VOCAB = [
+  {num:'01',en:'Aboard',th:'บนเครื่องบิน',eg:'Welcome aboard!'},
+  {num:'02',en:'Seatbelt',th:'เข็มขัดนิรภัย',eg:'Please fasten your seatbelt.'},
+  {num:'03',en:'Departure',th:'การออกเดินทาง',eg:'Departure time is 10:00 AM.'},
+  {num:'04',en:'Boarding Pass',th:'บัตรขึ้นเครื่อง',eg:'Show your boarding pass at the gate.'},
+  {num:'05',en:'Passport',th:'หนังสือเดินทาง',eg:'Keep your passport safe.'},
+  {num:'06',en:'Passenger',th:'ผู้โดยสาร',eg:'All passengers, please board now.'},
+  {num:'07',en:'Gate',th:'ประตูขึ้นเครื่อง',eg:'Your gate is B12.'},
+  {num:'08',en:'Boarding',th:'การขึ้นเครื่อง',eg:'Boarding begins at 9:30 AM.'},
+  {num:'09',en:'Flight',th:'เที่ยวบิน',eg:'Your flight number is TG203.'},
+  {num:'10',en:'Delayed',th:'ล่าช้า',eg:'The flight is delayed by 2 hours.'},
+  {num:'11',en:'Carry-on Baggage',th:'สัมภาระถือขึ้นเครื่อง',eg:'One carry-on baggage per passenger.'},
+  {num:'12',en:'Overhead Compartment',th:'ช่องเก็บสัมภาระเหนือศีรษะ',eg:'Close the overhead compartment.'},
+  {num:'13',en:'Cabin Crew',th:'พนักงานต้อนรับบนเครื่องบิน',eg:'The cabin crew is very helpful.'},
+  {num:'14',en:'Safety Procedures',th:'ขั้นตอนความปลอดภัย',eg:'Please watch the safety procedures.'},
+  {num:'15',en:'Aisle Seat',th:'ที่นั่งริมทางเดิน',eg:'I prefer an aisle seat.'},
+  {num:'16',en:'Window Seat',th:'ที่นั่งริมหน้าต่าง',eg:'Can I have a window seat?'},
+  {num:'17',en:'Ground Staff',th:'เจ้าหน้าที่ภาคพื้น',eg:'Ask the ground staff for help.'},
+  {num:'18',en:'Check-in Counter',th:'เคาน์เตอร์เช็กอิน',eg:'Go to check-in counter 5.'},
+  {num:'19',en:'Final Call',th:'การเรียกขึ้นเครื่องครั้งสุดท้าย',eg:'Final call for flight TG401!'},
+  {num:'20',en:'Captain',th:'กัปตันเครื่องบิน',eg:'The captain welcomes you aboard.'},
+  {num:'21',en:'Seatbelt Sign',th:'สัญญาณคาดเข็มขัด',eg:'The seatbelt sign is on.'},
+  {num:'22',en:'Turbulence',th:'หลุมอากาศ',eg:'We are experiencing turbulence.'},
+  {num:'23',en:'Weight Limit',th:'น้ำหนักที่กำหนด',eg:'The weight limit is 20 kg.'},
+  {num:'24',en:'Estimated Arrival Time',th:'เวลาถึงโดยประมาณ',eg:'ETA is 8:45 PM.'},
+  {num:'25',en:'Pleasant Journey',th:'การเดินทางที่ราบรื่น',eg:'Have a pleasant journey!'},
+];
+
+const SCENES = [
+  {
+    illus:`<svg viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Airplane cabin interior -->
+  <rect width="160" height="120" rx="8" fill="#0a1929"/>
+  <!-- Cabin walls -->
+  <rect x="10" y="10" width="140" height="100" rx="6" fill="#0d2137"/>
+  <!-- Windows -->
+  <rect x="18" y="22" width="22" height="16" rx="5" fill="#1a3a5c" stroke="#00c8ff" stroke-width="1.5"/>
+  <rect x="18" y="22" width="22" height="16" rx="5" fill="url(#sky)" opacity=".7"/>
+  <rect x="120" y="22" width="22" height="16" rx="5" fill="#1a3a5c" stroke="#00c8ff" stroke-width="1.5"/>
+  <rect x="120" y="22" width="22" height="16" rx="5" fill="url(#sky)" opacity=".7"/>
+  <!-- Seats left -->
+  <rect x="18" y="50" width="16" height="22" rx="3" fill="#1e4d7a"/>
+  <rect x="18" y="45" width="16" height="8" rx="2" fill="#2a6098"/>
+  <rect x="38" y="50" width="16" height="22" rx="3" fill="#1e4d7a"/>
+  <rect x="38" y="45" width="16" height="8" rx="2" fill="#2a6098"/>
+  <!-- Aisle -->
+  <rect x="58" y="44" width="44" height="32" rx="2" fill="#0d1e30"/>
+  <line x1="80" y1="44" x2="80" y2="76" stroke="#00c8ff" stroke-width=".5" stroke-dasharray="3,3"/>
+  <!-- Seats right -->
+  <rect x="106" y="50" width="16" height="22" rx="3" fill="#1e4d7a"/>
+  <rect x="106" y="45" width="16" height="8" rx="2" fill="#2a6098"/>
+  <rect x="126" y="50" width="16" height="22" rx="3" fill="#1e4d7a"/>
+  <rect x="126" y="45" width="16" height="8" rx="2" fill="#2a6098"/>
+  <!-- Overhead bins -->
+  <rect x="18" y="38" width="36" height="8" rx="2" fill="#1a3550" stroke="#00c8ff" stroke-width=".8"/>
+  <rect x="106" y="38" width="36" height="8" rx="2" fill="#1a3550" stroke="#00c8ff" stroke-width=".8"/>
+  <!-- Flight attendant -->
+  <circle cx="80" cy="60" r="8" fill="#fbbf24"/>
+  <rect x="74" y="67" width="12" height="16" rx="3" fill="#00c8ff"/>
+  <line x1="74" y1="72" x2="68" y2="78" stroke="#00c8ff" stroke-width="2" stroke-linecap="round"/>
+  <line x1="86" y1="72" x2="92" y2="75" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+  <!-- Welcome text -->
+  <text x="80" y="96" text-anchor="middle" fill="#00c8ff" font-size="9" font-family="Inter,sans-serif" font-weight="700" letter-spacing="1">WELCOME ABOARD</text>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a6abf"/><stop offset="1" stop-color="#87ceeb"/>
+    </linearGradient>
+  </defs>
+</svg>`,
+    context:'Scene 1: Welcoming Passengers Onboard',
+    sentence:'Welcome <w>aboard</w>, please fasten your <w>seatbelt</w> before <w>departure</w>.',
+    vocab:[
+      {num:'01',en:'Aboard',th:'บนเครื่องบิน',eg:'Welcome aboard!'},
+      {num:'02',en:'Seatbelt',th:'เข็มขัดนิรภัย',eg:'Please fasten your seatbelt.'},
+      {num:'03',en:'Departure',th:'การออกเดินทาง',eg:'Departure time is 10:00 AM.'},
+    ]
+  },
+  {
+    illus:`<svg viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Boarding pass -->
+  <rect width="160" height="120" rx="8" fill="#0a1929"/>
+  <!-- Pass background -->
+  <rect x="15" y="18" width="130" height="84" rx="8" fill="#0f2a42" stroke="#00c8ff" stroke-width="1.5"/>
+  <!-- Airline stripe -->
+  <rect x="15" y="18" width="130" height="20" rx="8" fill="#00c8ff"/>
+  <rect x="15" y="30" width="130" height="8" fill="#00c8ff"/>
+  <text x="80" y="32" text-anchor="middle" fill="#0a1929" font-size="10" font-family="Inter,sans-serif" font-weight="800" letter-spacing="2">BOARDING PASS</text>
+  <!-- Tear line -->
+  <line x1="100" y1="40" x2="100" y2="100" stroke="#1a4060" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <!-- Left section -->
+  <text x="28" y="55" fill="#00c8ff" font-size="7" font-family="Inter,sans-serif" letter-spacing="1">FROM</text>
+  <text x="28" y="65" fill="white" font-size="13" font-family="Inter,sans-serif" font-weight="800">BKK</text>
+  <text x="28" y="76" fill="#00c8ff" font-size="7" font-family="Inter,sans-serif" letter-spacing="1">TO</text>
+  <text x="28" y="86" fill="white" font-size="13" font-family="Inter,sans-serif" font-weight="800">LHR</text>
+  <text x="28" y="97" fill="rgba(255,255,255,.4)" font-size="7" font-family="Inter,sans-serif">SEAT 14A  GATE B12</text>
+  <!-- Plane icon center -->
+  <text x="80" y="73" text-anchor="middle" fill="#00c8ff" font-size="20" opacity=".3">✈</text>
+  <!-- Right: Passport -->
+  <rect x="108" y="44" width="30" height="40" rx="4" fill="#1e3a5c" stroke="#fbbf24" stroke-width="1.5"/>
+  <rect x="108" y="44" width="30" height="14" rx="4" fill="#1a4d7a"/>
+  <rect x="108" y="50" width="30" height="8" fill="#1a4d7a"/>
+  <circle cx="123" cy="65" r="7" fill="none" stroke="#fbbf24" stroke-width="1.2"/>
+  <line x1="123" y1="58" x2="123" y2="72" stroke="#fbbf24" stroke-width=".8"/>
+  <line x1="116" y1="65" x2="130" y2="65" stroke="#fbbf24" stroke-width=".8"/>
+  <text x="123" y="49" text-anchor="middle" fill="white" font-size="5" font-family="Inter,sans-serif" font-weight="700">PASSPORT</text>
+  <text x="123" y="87" text-anchor="middle" fill="rgba(255,255,255,.4)" font-size="5" font-family="Inter,sans-serif">THA</text>
+</svg>`,
+    context:'Scene 2: Check-in & Document Check',
+    sentence:'May I see your <w>boarding pass</w> and <w>passport</w>, please?',
+    vocab:[
+      {num:'04',en:'Boarding Pass',th:'บัตรขึ้นเครื่อง',eg:'Show your boarding pass at the gate.'},
+      {num:'05',en:'Passport',th:'หนังสือเดินทาง',eg:'Keep your passport safe.'},
+    ]
+  },
+  {
+    illus:`<svg viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Airport gate -->
+  <rect width="160" height="120" rx="8" fill="#0a1929"/>
+  <!-- Terminal ceiling -->
+  <rect x="0" y="0" width="160" height="25" rx="0" fill="#0d2137"/>
+  <!-- Gate sign -->
+  <rect x="50" y="8" width="60" height="22" rx="4" fill="#00c8ff"/>
+  <text x="80" y="17" text-anchor="middle" fill="#0a1929" font-size="7" font-family="Inter,sans-serif" font-weight="700" letter-spacing="1">GATE</text>
+  <text x="80" y="26" text-anchor="middle" fill="#0a1929" font-size="10" font-family="Inter,sans-serif" font-weight="900">B 12</text>
+  <!-- Jetway door -->
+  <rect x="55" y="35" width="50" height="70" rx="4" fill="#0f2a42" stroke="#1a4060" stroke-width="2"/>
+  <rect x="60" y="40" width="20" height="40" rx="2" fill="#0d2440"/>
+  <rect x="80" y="40" width="20" height="40" rx="2" fill="#0d2440"/>
+  <line x1="80" y1="40" x2="80" y2="80" stroke="#1a5080" stroke-width="1.5"/>
+  <!-- Handle -->
+  <circle cx="77" cy="62" r="2" fill="#00c8ff"/>
+  <circle cx="83" cy="62" r="2" fill="#00c8ff"/>
+  <!-- Passengers queue -->
+  <circle cx="25" cy="90" r="7" fill="#fbbf24"/>
+  <rect x="20" y="96" width="10" height="16" rx="2" fill="#1e4d7a"/>
+  <circle cx="40" cy="88" r="6" fill="#22c55e"/>
+  <rect x="35" y="93" width="10" height="16" rx="2" fill="#1e4d7a"/>
+  <circle cx="130" cy="90" r="7" fill="#f87171"/>
+  <rect x="125" y="96" width="10" height="16" rx="2" fill="#1e4d7a"/>
+  <!-- Arrow -->
+  <line x1="50" y1="95" x2="55" y2="95" stroke="#00c8ff" stroke-width="2"/>
+  <polygon points="53,91 58,95 53,99" fill="#00c8ff"/>
+  <text x="80" y="112" text-anchor="middle" fill="rgba(0,200,255,.5)" font-size="7" font-family="Inter,sans-serif" letter-spacing="1">NOW BOARDING</text>
+</svg>`,
+    context:'Scene 3: Gate Announcement',
+    sentence:'<w>Passengers</w> may now proceed to <w>Gate</w> B12 for <w>boarding</w>.',
+    vocab:[
+      {num:'06',en:'Passenger',th:'ผู้โดยสาร',eg:'All passengers, please board now.'},
+      {num:'07',en:'Gate',th:'ประตูขึ้นเครื่อง',eg:'Your gate is B12.'},
+      {num:'08',en:'Boarding',th:'การขึ้นเครื่อง',eg:'Boarding begins at 9:30 AM.'},
+    ]
+  },
+  {
+    illus:`<svg viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Flight info board DELAYED -->
+  <rect width="160" height="120" rx="8" fill="#0a1929"/>
+  <!-- Board frame -->
+  <rect x="10" y="15" width="140" height="90" rx="6" fill="#040d18" stroke="#1a3a5c" stroke-width="2"/>
+  <!-- Header row -->
+  <rect x="10" y="15" width="140" height="18" rx="6" fill="#0d2137"/>
+  <rect x="10" y="25" width="140" height="8" fill="#0d2137"/>
+  <text x="25" y="27" fill="#00c8ff" font-size="7" font-family="Inter,sans-serif" font-weight="700" letter-spacing="1">FLIGHT</text>
+  <text x="72" y="27" fill="#00c8ff" font-size="7" font-family="Inter,sans-serif" font-weight="700" letter-spacing="1">DESTINATION</text>
+  <text x="133" y="27" fill="#00c8ff" font-size="7" font-family="Inter,sans-serif" font-weight="700" letter-spacing="1">STATUS</text>
+  <!-- Row 1 - departed -->
+  <text x="25" y="45" fill="rgba(255,255,255,.4)" font-size="8" font-family="Inter,sans-serif" font-weight="600">TG 201</text>
+  <text x="72" y="45" fill="rgba(255,255,255,.4)" font-size="8" font-family="Inter,sans-serif">LONDON</text>
+  <rect x="125" y="38" width="18" height="10" rx="2" fill="rgba(34,197,94,.15)"/>
+  <text x="134" y="46" text-anchor="middle" fill="#22c55e" font-size="6" font-family="Inter,sans-serif" font-weight="700">DEPART</text>
+  <!-- Row 2 - DELAYED highlighted -->
+  <rect x="12" y="52" width="136" height="16" rx="3" fill="rgba(251,191,36,.08)" stroke="rgba(251,191,36,.3)" stroke-width="1"/>
+  <text x="25" y="63" fill="white" font-size="9" font-family="Inter,sans-serif" font-weight="700">TG 409</text>
+  <text x="72" y="63" fill="white" font-size="9" font-family="Inter,sans-serif" font-weight="600">SINGAPORE</text>
+  <rect x="120" y="54" width="26" height="12" rx="2" fill="#fbbf24"/>
+  <text x="133" y="63" text-anchor="middle" fill="#0a1929" font-size="7" font-family="Inter,sans-serif" font-weight="900">DELAYED</text>
+  <!-- Row 3 -->
+  <text x="25" y="82" fill="rgba(255,255,255,.4)" font-size="8" font-family="Inter,sans-serif">EK 371</text>
+  <text x="72" y="82" fill="rgba(255,255,255,.4)" font-size="8" font-family="Inter,sans-serif">DUBAI</text>
+  <rect x="125" y="75" width="18" height="10" rx="2" fill="rgba(0,200,255,.1)"/>
+  <text x="134" y="83" text-anchor="middle" fill="#00c8ff" font-size="6" font-family="Inter,sans-serif" font-weight="700">ON TIME</text>
+  <!-- Weather icon -->
+  <text x="25" y="105" fill="rgba(255,255,255,.3)" font-size="16">⛈</text>
+  <text x="50" y="105" fill="rgba(255,255,255,.3)" font-size="8" font-family="Inter,sans-serif">Bad weather conditions</text>
+</svg>`,
+    context:'Scene 4: Flight Delay Announcement',
+    sentence:'The <w>flight</w> has been <w>delayed</w> due to bad weather conditions.',
+    vocab:[
+      {num:'09',en:'Flight',th:'เที่ยวบิน',eg:'Your flight number is TG203.'},
+      {num:'10',en:'Delayed',th:'ล่าช้า',eg:'The flight is delayed by 2 hours.'},
+    ]
+  },
+  {
+    illus:`<svg viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Overhead bin carry-on -->
+  <rect width="160" height="120" rx="8" fill="#0a1929"/>
+  <!-- Overhead bin -->
+  <rect x="15" y="15" width="130" height="42" rx="6" fill="#0f2a42" stroke="#1a4060" stroke-width="2"/>
+  <!-- Bin open lid -->
+  <rect x="15" y="15" width="130" height="12" rx="6" fill="#1a3a5c"/>
+  <rect x="15" y="21" width="130" height="6" fill="#1a3a5c"/>
+  <!-- Latch line -->
+  <line x1="75" y1="15" x2="85" y2="15" stroke="#00c8ff" stroke-width="2" stroke-linecap="round"/>
+  <!-- Suitcase inside bin -->
+  <rect x="28" y="30" width="30" height="22" rx="3" fill="#1e4d7a" stroke="#00c8ff" stroke-width="1"/>
+  <rect x="38" y="27" width="10" height="5" rx="2" fill="#00c8ff"/>
+  <line x1="28" y1="41" x2="58" y2="41" stroke="#0a2a4a" stroke-width="1"/>
+  <rect x="40" y="36" width="6" height="8" rx="1" fill="#00c8ff" opacity=".5"/>
+  <!-- Second bag -->
+  <rect x="65" y="32" width="24" height="18" rx="3" fill="#22c55e" stroke="#16a34a" stroke-width="1"/>
+  <rect x="73" y="29" width="8" height="5" rx="2" fill="#16a34a"/>
+  <!-- Third bag -->
+  <rect x="96" y="31" width="36" height="20" rx="3" fill="#fbbf24" stroke="#d97706" stroke-width="1"/>
+  <rect x="109" y="28" width="10" height="5" rx="2" fill="#d97706"/>
+  <!-- Arrow showing placement -->
+  <line x1="80" y1="72" x2="80" y2="60" stroke="#00c8ff" stroke-width="2" stroke-dasharray="3,2"/>
+  <polygon points="75,62 80,55 85,62" fill="#00c8ff"/>
+  <!-- Hand -->
+  <text x="68" y="90" fill="rgba(255,255,255,.6)" font-size="24">🤚</text>
+  <text x="80" y="112" text-anchor="middle" fill="rgba(0,200,255,.5)" font-size="7" font-family="Inter,sans-serif" letter-spacing="1">OVERHEAD COMPARTMENT</text>
+</svg>`,
+    context:'Scene 5: Cabin Instructions',
+    sentence:'Please place your <w>carry-on baggage</w> in the <w>overhead compartment</w>.',
+    vocab:[
+      {num:'11',en:'Carry-on Baggage',th:'สัมภาระถือขึ้นเครื่อง',eg:'One carry-on baggage per passenger.'},
+      {num:'12',en:'Overhead Compartment',th:'ช่องเก็บสัมภาระเหนือศีรษะ',eg:'Close the overhead compartment.'},
+    ]
+  },
+  {
+    illus:`<svg viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Cabin crew safety demo -->
+  <rect width="160" height="120" rx="8" fill="#0a1929"/>
+  <!-- Airplane window background -->
+  <rect x="115" y="20" width="28" height="20" rx="6" fill="#1a3a5c" stroke="#00c8ff" stroke-width="1.2"/>
+  <rect x="118" y="23" width="22" height="14" rx="4" fill="#1a6abf" opacity=".6"/>
+  <!-- Flight attendant figure -->
+  <circle cx="65" cy="38" r="14" fill="#fbbf24"/>
+  <!-- Hair/cap -->
+  <rect x="52" y="26" width="26" height="8" rx="4" fill="#1e4d7a"/>
+  <!-- Uniform top -->
+  <rect x="49" y="50" width="32" height="32" rx="4" fill="#00c8ff"/>
+  <!-- Necktie -->
+  <polygon points="65,52 68,52 66,70 64,70 62,52" fill="#0a1929"/>
+  <!-- Arms demonstrating -->
+  <line x1="49" y1="60" x2="28" y2="50" stroke="#00c8ff" stroke-width="5" stroke-linecap="round"/>
+  <line x1="81" y1="60" x2="102" y2="50" stroke="#00c8ff" stroke-width="5" stroke-linecap="round"/>
+  <!-- Life vest in hand (left) -->
+  <rect x="18" y="44" width="14" height="10" rx="2" fill="#fbbf24" stroke="#d97706" stroke-width="1"/>
+  <text x="25" y="52" text-anchor="middle" fill="#0a1929" font-size="5" font-weight="800">VEST</text>
+  <!-- Seatbelt in hand (right) -->
+  <rect x="98" y="44" width="14" height="10" rx="2" fill="#f87171" stroke="#dc2626" stroke-width="1"/>
+  <text x="105" y="52" text-anchor="middle" fill="white" font-size="4.5" font-weight="800">BELT</text>
+  <!-- Exit sign -->
+  <rect x="115" y="52" width="32" height="14" rx="3" fill="#22c55e"/>
+  <text x="131" y="62" text-anchor="middle" fill="white" font-size="7" font-weight="800">EXIT →</text>
+  <!-- Seated passengers silhouettes -->
+  <circle cx="20" cy="92" r="6" fill="#1e4d7a"/>
+  <circle cx="38" cy="92" r="6" fill="#1e4d7a"/>
+  <circle cx="56" cy="92" r="6" fill="#1e4d7a"/>
+  <rect x="14" y="97" width="12" height="12" rx="2" fill="#132030"/>
+  <rect x="32" y="97" width="12" height="12" rx="2" fill="#132030"/>
+  <rect x="50" y="97" width="12" height="12" rx="2" fill="#132030"/>
+  <text x="105" y="112" text-anchor="middle" fill="rgba(0,200,255,.5)" font-size="7" font-family="Inter,sans-serif" letter-spacing="1">SAFETY PROCEDURES</text>
+</svg>`,
+    context:'Scene 6: Safety Demonstration',
+    sentence:'Our <w>cabin crew</w> will demonstrate the <w>safety procedures</w>.',
+    vocab:[
+      {num:'13',en:'Cabin Crew',th:'พนักงานต้อนรับบนเครื่องบิน',eg:'The cabin crew is very helpful.'},
+      {num:'14',en:'Safety Procedures',th:'ขั้นตอนความปลอดภัย',eg:'Please watch the safety procedures.'},
+    ]
+  },
+  {
+    illus:`<svg viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Airplane seat map -->
+  <rect width="160" height="120" rx="8" fill="#0a1929"/>
+  <!-- Cabin outline -->
+  <rect x="20" y="10" width="120" height="100" rx="10" fill="#0d2137" stroke="#1a4060" stroke-width="1.5"/>
+  <!-- Header -->
+  <text x="80" y="24" text-anchor="middle" fill="#00c8ff" font-size="8" font-family="Inter,sans-serif" font-weight="700" letter-spacing="1">SEAT SELECTION</text>
+  <!-- Column labels -->
+  <text x="36" y="36" text-anchor="middle" fill="rgba(255,255,255,.4)" font-size="7" font-family="Inter,sans-serif" font-weight="700">A</text>
+  <text x="52" y="36" text-anchor="middle" fill="rgba(255,255,255,.4)" font-size="7" font-family="Inter,sans-serif" font-weight="700">B</text>
+  <text x="68" y="36" text-anchor="middle" fill="rgba(255,255,255,.4)" font-size="7" font-family="Inter,sans-serif" font-weight="700">C</text>
+  <text x="92" y="36" text-anchor="middle" fill="rgba(255,255,255,.4)" font-size="7" font-family="Inter,sans-serif" font-weight="700">D</text>
+  <text x="108" y="36" text-anchor="middle" fill="rgba(255,255,255,.4)" font-size="7" font-family="Inter,sans-serif" font-weight="700">E</text>
+  <text x="124" y="36" text-anchor="middle" fill="rgba(255,255,255,.4)" font-size="7" font-family="Inter,sans-serif" font-weight="700">F</text>
+  <!-- Aisle label -->
+  <text x="80" y="36" text-anchor="middle" fill="#00c8ff" font-size="5" font-family="Inter,sans-serif">AISLE</text>
+  <!-- Seats rows 14-16 -->
+  <!-- Row 14 - AISLE highlighted -->
+  <text x="26" y="52" text-anchor="middle" fill="rgba(255,255,255,.3)" font-size="6">14</text>
+  <rect x="30" y="43" width="14" height="12" rx="2" fill="#1e4d7a" stroke="#00c8ff" stroke-width="1"/>
+  <text x="37" y="52" text-anchor="middle" fill="#00c8ff" font-size="6" font-weight="800">A</text>
+  <rect x="46" y="43" width="14" height="12" rx="2" fill="#1e4d7a" stroke="#1a4060" stroke-width="1"/>
+  <rect x="62" y="43" width="14" height="12" rx="2" fill="#22c55e"/>
+  <text x="69" y="52" text-anchor="middle" fill="white" font-size="5.5" font-weight="800">C✓</text>
+  <rect x="86" y="43" width="14" height="12" rx="2" fill="#1e4d7a" stroke="#1a4060" stroke-width="1"/>
+  <rect x="102" y="43" width="14" height="12" rx="2" fill="#1e4d7a" stroke="#1a4060" stroke-width="1"/>
+  <!-- Row 14F - WINDOW highlighted -->
+  <rect x="118" y="43" width="14" height="12" rx="2" fill="#fbbf24"/>
+  <text x="125" y="52" text-anchor="middle" fill="#0a1929" font-size="5.5" font-weight="800">F✓</text>
+  <!-- Row 15 -->
+  <text x="26" y="68" text-anchor="middle" fill="rgba(255,255,255,.3)" font-size="6">15</text>
+  <rect x="30" y="59" width="14" height="12" rx="2" fill="#1e3550" stroke="#1a4060" stroke-width=".5"/>
+  <rect x="46" y="59" width="14" height="12" rx="2" fill="#1e3550" stroke="#1a4060" stroke-width=".5"/>
+  <rect x="62" y="59" width="14" height="12" rx="2" fill="#f87171" opacity=".7"/>
+  <rect x="86" y="59" width="14" height="12" rx="2" fill="#1e3550" stroke="#1a4060" stroke-width=".5"/>
+  <rect x="102" y="59" width="14" height="12" rx="2" fill="#1e3550" stroke="#1a4060" stroke-width=".5"/>
+  <rect x="118" y="59" width="14" height="12" rx="2" fill="#f87171" opacity=".7"/>
+  <!-- Legend -->
+  <rect x="30" y="82" width="10" height="8" rx="1" fill="#fbbf24"/>
+  <text x="44" y="89" fill="rgba(255,255,255,.6)" font-size="6.5" font-family="Inter,sans-serif">Window Seat</text>
+  <rect x="90" y="82" width="10" height="8" rx="1" fill="#00c8ff"/>
+  <text x="104" y="89" fill="rgba(255,255,255,.6)" font-size="6.5" font-family="Inter,sans-serif">Aisle Seat</text>
+  <rect x="30" y="94" width="10" height="8" rx="1" fill="#f87171" opacity=".7"/>
+  <text x="44" y="101" fill="rgba(255,255,255,.4)" font-size="6.5" font-family="Inter,sans-serif">Unavailable</text>
+</svg>`,
+    context:'Scene 7: Seat Preference',
+    sentence:'Would you prefer an <w>aisle seat</w> or a <w>window seat</w>?',
+    vocab:[
+      {num:'15',en:'Aisle Seat',th:'ที่นั่งริมทางเดิน',eg:'I prefer an aisle seat.'},
+      {num:'16',en:'Window Seat',th:'ที่นั่งริมหน้าต่าง',eg:'Can I have a window seat?'},
+    ]
+  },
+  {
+    illus:`<svg viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Airport check-in counter -->
+  <rect width="160" height="120" rx="8" fill="#0a1929"/>
+  <!-- Terminal sign -->
+  <rect x="40" y="8" width="80" height="16" rx="4" fill="#0d2137" stroke="#00c8ff" stroke-width="1"/>
+  <text x="80" y="20" text-anchor="middle" fill="#00c8ff" font-size="8" font-family="Inter,sans-serif" font-weight="700" letter-spacing="1">CHECK-IN</text>
+  <!-- Counter surface -->
+  <rect x="10" y="65" width="140" height="40" rx="4" fill="#0f2a42" stroke="#1a4060" stroke-width="1.5"/>
+  <rect x="10" y="65" width="140" height="8" rx="4" fill="#1a3a5c"/>
+  <!-- Counter dividers -->
+  <line x1="60" y1="65" x2="60" y2="105" stroke="#1a4060" stroke-width="1"/>
+  <line x1="100" y1="65" x2="100" y2="105" stroke="#1a4060" stroke-width="1"/>
+  <!-- Counter numbers -->
+  <text x="35" y="80" text-anchor="middle" fill="#00c8ff" font-size="7" font-family="Inter,sans-serif" font-weight="700">01</text>
+  <text x="80" y="80" text-anchor="middle" fill="#00c8ff" font-size="7" font-family="Inter,sans-serif" font-weight="700">02</text>
+  <text x="125" y="80" text-anchor="middle" fill="rgba(0,200,255,.3)" font-size="7" font-family="Inter,sans-serif" font-weight="700">03</text>
+  <!-- Screens -->
+  <rect x="22" y="83" width="26" height="14" rx="2" fill="#0d1e30" stroke="#00c8ff" stroke-width=".5"/>
+  <rect x="67" y="83" width="26" height="14" rx="2" fill="#0d1e30" stroke="#00c8ff" stroke-width=".5"/>
+  <!-- Ground staff figures -->
+  <circle cx="35" cy="46" r="8" fill="#fbbf24"/>
+  <rect x="29" y="53" width="12" height="14" rx="2" fill="#00c8ff"/>
+  <circle cx="80" cy="44" r="8" fill="#f87171"/>
+  <rect x="74" y="51" width="12" height="14" rx="2" fill="#1e4d7a"/>
+  <!-- Passenger with luggage -->
+  <circle cx="130" cy="42" r="7" fill="#22c55e"/>
+  <rect x="125" y="49" width="10" height="13" rx="2" fill="#16a34a"/>
+  <rect x="132" y="54" width="6" height="10" rx="1" fill="#fbbf24"/>
+  <line x1="135" y1="64" x2="135" y2="68" stroke="#fbbf24" stroke-width="1.5"/>
+  <circle cx="134" cy="69" r="2" fill="#d97706"/>
+</svg>`,
+    context:'Scene 8: Check-in Area',
+    sentence:'<w>Ground staff</w> are available to assist you at the <w>check-in counter</w>.',
+    vocab:[
+      {num:'17',en:'Ground Staff',th:'เจ้าหน้าที่ภาคพื้น',eg:'Ask the ground staff for help.'},
+      {num:'18',en:'Check-in Counter',th:'เคาน์เตอร์เช็กอิน',eg:'Go to check-in counter 5.'},
+    ]
+  },
+  {
+    illus:`<svg viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Final boarding call announcement board -->
+  <rect width="160" height="120" rx="8" fill="#0a1929"/>
+  <!-- Big announcement board -->
+  <rect x="12" y="12" width="136" height="60" rx="6" fill="#040d18" stroke="#f87171" stroke-width="2"/>
+  <!-- Flashing border animation would go here -->
+  <rect x="12" y="12" width="136" height="18" rx="6" fill="#f87171"/>
+  <rect x="12" y="23" width="136" height="7" fill="#f87171"/>
+  <text x="80" y="25" text-anchor="middle" fill="white" font-size="9" font-family="Inter,sans-serif" font-weight="900" letter-spacing="2">⚠ FINAL CALL ⚠</text>
+  <text x="80" y="44" text-anchor="middle" fill="#fbbf24" font-size="10" font-family="Inter,sans-serif" font-weight="800">FLIGHT TG 409</text>
+  <text x="80" y="57" text-anchor="middle" fill="rgba(255,255,255,.7)" font-size="8" font-family="Inter,sans-serif">SINGAPORE  ·  GATE B12</text>
+  <text x="80" y="68" text-anchor="middle" fill="rgba(255,255,255,.4)" font-size="7" font-family="Inter,sans-serif">PLEASE PROCEED IMMEDIATELY</text>
+  <!-- Running passengers -->
+  <circle cx="28" cy="95" r="7" fill="#fbbf24"/>
+  <rect x="22" y="101" width="12" height="14" rx="2" fill="#1e4d7a"/>
+  <!-- Running legs -->
+  <line x1="24" y1="114" x2="20" y2="120" stroke="#1e4d7a" stroke-width="3" stroke-linecap="round"/>
+  <line x1="32" y1="114" x2="36" y2="120" stroke="#1e4d7a" stroke-width="3" stroke-linecap="round"/>
+  <!-- Bag flying -->
+  <rect x="35" y="97" width="8" height="6" rx="1" fill="#f87171" transform="rotate(-15,39,100)"/>
+  <!-- Speed lines -->
+  <line x1="12" y1="92" x2="18" y2="92" stroke="rgba(0,200,255,.4)" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="10" y1="96" x2="17" y2="96" stroke="rgba(0,200,255,.3)" stroke-width="1" stroke-linecap="round"/>
+  <line x1="12" y1="100" x2="18" y2="100" stroke="rgba(0,200,255,.4)" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Gate door in background -->
+  <rect x="110" y="75" width="40" height="45" rx="4" fill="#0f2a42" stroke="#1a4060" stroke-width="1.5"/>
+  <rect x="115" y="80" width="15" height="35" rx="2" fill="#0d1e30"/>
+  <rect x="130" y="80" width="15" height="35" rx="2" fill="#0d1e30"/>
+  <text x="130" y="74" text-anchor="middle" fill="#00c8ff" font-size="6" font-family="Inter,sans-serif" font-weight="700">B12 →</text>
+</svg>`,
+    context:'Scene 9: Final Boarding Call',
+    sentence:'This is the <w>final call</w> for passengers traveling to Singapore.',
+    vocab:[
+      {num:'19',en:'Final Call',th:'การเรียกขึ้นเครื่องครั้งสุดท้าย',eg:'Final call for flight TG401!'},
+    ]
+  },
+  {
+    illus:`<svg viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Cockpit / Captain turbulence -->
+  <rect width="160" height="120" rx="8" fill="#0a1929"/>
+  <!-- Cockpit windshield -->
+  <ellipse cx="80" cy="45" rx="65" ry="38" fill="#0d2137" stroke="#1a4060" stroke-width="2"/>
+  <!-- Sky through windshield -->
+  <ellipse cx="80" cy="45" rx="60" ry="34" fill="#0a1929"/>
+  <!-- Clouds (turbulence) -->
+  <ellipse cx="30" cy="40" rx="20" ry="12" fill="#1a2a3a" opacity=".8"/>
+  <ellipse cx="50" cy="35" rx="16" ry="10" fill="#1e3040" opacity=".8"/>
+  <ellipse cx="120" cy="42" rx="22" ry="12" fill="#1a2a3a" opacity=".8"/>
+  <ellipse cx="100" cy="36" rx="15" ry="9" fill="#1e3040" opacity=".8"/>
+  <!-- Lightning -->
+  <polyline points="45,25 40,38 46,38 38,55" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="110,22 106,36 112,36 105,52" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Instrument panel -->
+  <rect x="15" y="72" width="130" height="42" rx="4" fill="#040d18" stroke="#1a3a5c" stroke-width="1.5"/>
+  <!-- Seatbelt sign ON -->
+  <rect x="58" y="75" width="44" height="16" rx="3" fill="#fbbf24"/>
+  <text x="80" y="81" text-anchor="middle" fill="#0a1929" font-size="5.5" font-family="Inter,sans-serif" font-weight="900">🔔 FASTEN</text>
+  <text x="80" y="88" text-anchor="middle" fill="#0a1929" font-size="5.5" font-family="Inter,sans-serif" font-weight="900">SEATBELT</text>
+  <!-- Instrument dials -->
+  <circle cx="28" cy="95" r="10" fill="#0d2137" stroke="#1a4060" stroke-width="1"/>
+  <line x1="28" y1="95" x2="28" y2="88" stroke="#00c8ff" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="28" y1="95" x2="33" y2="98" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="132" cy="95" r="10" fill="#0d2137" stroke="#1a4060" stroke-width="1"/>
+  <line x1="132" y1="95" x2="137" y2="90" stroke="#00c8ff" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="132" y1="95" x2="132" y2="103" stroke="#f87171" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Altitude meter -->
+  <rect x="100" y="78" width="24" height="12" rx="2" fill="#0d2137" stroke="#1a4060" stroke-width=".8"/>
+  <text x="112" y="87" text-anchor="middle" fill="#22c55e" font-size="6" font-family="Courier New,monospace">35000</text>
+  <!-- Turbulence warning text -->
+  <text x="80" y="114" text-anchor="middle" fill="rgba(251,191,36,.5)" font-size="7" font-family="Inter,sans-serif" letter-spacing="1">TURBULENCE AHEAD</text>
+</svg>`,
+    context:'Scene 10: Turbulence Warning',
+    sentence:'The <w>captain</w> has turned on the <w>seatbelt sign</w> because of <w>turbulence</w>.',
+    vocab:[
+      {num:'20',en:'Captain',th:'กัปตันเครื่องบิน',eg:'The captain welcomes you aboard.'},
+      {num:'21',en:'Seatbelt Sign',th:'สัญญาณคาดเข็มขัด',eg:'The seatbelt sign is on.'},
+      {num:'22',en:'Turbulence',th:'หลุมอากาศ',eg:'We are experiencing turbulence.'},
+    ]
+  },
+  {
+    illus:`<svg viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Baggage weight check -->
+  <rect width="160" height="120" rx="8" fill="#0a1929"/>
+  <!-- Scale platform -->
+  <rect x="40" y="75" width="80" height="10" rx="3" fill="#1a3a5c" stroke="#00c8ff" stroke-width="1.5"/>
+  <rect x="70" y="85" width="20" height="25" rx="2" fill="#1a3a5c" stroke="#1a4060" stroke-width="1"/>
+  <rect x="55" y="108" width="50" height="6" rx="3" fill="#1a3a5c" stroke="#1a4060" stroke-width="1"/>
+  <!-- Suitcase on scale -->
+  <rect x="48" y="45" width="64" height="32" rx="5" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="63" y="40" width="34" height="8" rx="3" fill="#d97706"/>
+  <!-- Suitcase details -->
+  <line x1="48" y1="61" x2="112" y2="61" stroke="#d97706" stroke-width="1.2"/>
+  <rect x="73" y="54" width="14" height="10" rx="2" fill="#b45309"/>
+  <!-- Digital display -->
+  <rect x="50" y="20" width="60" height="20" rx="4" fill="#040d18" stroke="#f87171" stroke-width="2"/>
+  <text x="80" y="29" text-anchor="middle" fill="#f87171" font-size="8" font-family="Courier New,monospace" font-weight="700">28.5 kg</text>
+  <text x="80" y="37" text-anchor="middle" fill="rgba(255,255,255,.4)" font-size="5.5" font-family="Inter,sans-serif">LIMIT: 20 kg</text>
+  <!-- Warning indicator -->
+  <line x1="80" y1="14" x2="80" y2="18" stroke="#f87171" stroke-width="2"/>
+  <polygon points="73,8 80,14 87,8" fill="#f87171" opacity=".7"/>
+  <!-- Weight limit label -->
+  <rect x="115" y="50" width="35" height="18" rx="3" fill="rgba(239,68,68,.1)" stroke="#f87171" stroke-width="1"/>
+  <text x="132" y="58" text-anchor="middle" fill="#f87171" font-size="6" font-family="Inter,sans-serif" font-weight="700">WEIGHT</text>
+  <text x="132" y="65" text-anchor="middle" fill="#f87171" font-size="6" font-family="Inter,sans-serif" font-weight="700">LIMIT!</text>
+  <text x="80" y="115" text-anchor="middle" fill="rgba(239,68,68,.5)" font-size="7" font-family="Inter,sans-serif" letter-spacing="1">EXCEEDS WEIGHT LIMIT</text>
+</svg>`,
+    context:'Scene 11: Baggage Weight Check',
+    sentence:'Your baggage exceeds the <w>weight limit</w> allowed for this flight.',
+    vocab:[
+      {num:'23',en:'Weight Limit',th:'น้ำหนักที่กำหนด',eg:'The weight limit is 20 kg.'},
+    ]
+  },
+  {
+    illus:`<svg viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Arrival information board -->
+  <rect width="160" height="120" rx="8" fill="#0a1929"/>
+  <!-- Main display board -->
+  <rect x="10" y="10" width="140" height="75" rx="6" fill="#040d18" stroke="#1a4060" stroke-width="1.5"/>
+  <!-- Header -->
+  <rect x="10" y="10" width="140" height="18" rx="6" fill="#0d2137"/>
+  <rect x="10" y="21" width="140" height="7" fill="#0d2137"/>
+  <text x="40" y="23" fill="#00c8ff" font-size="7" font-family="Inter,sans-serif" font-weight="700" letter-spacing="1">ARRIVALS  ✈</text>
+  <!-- Clock -->
+  <circle cx="130" cy="19" r="8" fill="#040d18" stroke="#00c8ff" stroke-width="1"/>
+  <line x1="130" y1="14" x2="130" y2="19" stroke="#00c8ff" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="130" y1="19" x2="134" y2="22" stroke="#fbbf24" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- Table headers -->
+  <text x="22" y="37" fill="rgba(255,255,255,.4)" font-size="6" font-family="Inter,sans-serif" font-weight="700" letter-spacing="1">FLIGHT</text>
+  <text x="60" y="37" fill="rgba(255,255,255,.4)" font-size="6" font-family="Inter,sans-serif" font-weight="700" letter-spacing="1">FROM</text>
+  <text x="98" y="37" fill="rgba(255,255,255,.4)" font-size="6" font-family="Inter,sans-serif" font-weight="700" letter-spacing="1">ETA</text>
+  <text x="130" y="37" fill="rgba(255,255,255,.4)" font-size="6" font-family="Inter,sans-serif" font-weight="700" letter-spacing="1">STATUS</text>
+  <!-- Highlighted row -->
+  <rect x="12" y="42" width="136" height="16" rx="2" fill="rgba(0,200,255,.08)" stroke="rgba(0,200,255,.3)" stroke-width="1"/>
+  <text x="22" y="53" fill="white" font-size="8" font-family="Inter,sans-serif" font-weight="700">TG 409</text>
+  <text x="60" y="53" fill="white" font-size="8" font-family="Inter,sans-serif">SINGAPORE</text>
+  <rect x="90" y="45" width="35" height="11" rx="2" fill="rgba(0,200,255,.12)"/>
+  <text x="107" y="53" text-anchor="middle" fill="#00c8ff" font-size="8" font-family="Courier New,monospace" font-weight="700">20:45</text>
+  <rect x="125" y="45" width="21" height="11" rx="2" fill="rgba(34,197,94,.15)"/>
+  <text x="135" y="53" text-anchor="middle" fill="#22c55e" font-size="6" font-family="Inter,sans-serif" font-weight="700">ON TIME</text>
+  <!-- Other rows -->
+  <text x="22" y="68" fill="rgba(255,255,255,.4)" font-size="7" font-family="Inter,sans-serif">EK 371</text>
+  <text x="60" y="68" fill="rgba(255,255,255,.4)" font-size="7" font-family="Inter,sans-serif">DUBAI</text>
+  <text x="107" y="68" text-anchor="middle" fill="rgba(255,255,255,.4)" font-size="7" font-family="Courier New,monospace">21:10</text>
+  <text x="135" y="68" text-anchor="middle" fill="rgba(255,255,255,.4)" font-size="6" font-family="Inter,sans-serif">LANDING</text>
+  <!-- ETA label -->
+  <text x="22" y="96" fill="rgba(0,200,255,.4)" font-size="9" font-family="Inter,sans-serif" font-weight="700">ESTIMATED ARRIVAL TIME</text>
+  <text x="22" y="108" fill="white" font-size="18" font-family="Bebas Neue,sans-serif" letter-spacing="3">8:45 PM</text>
+</svg>`,
+    context:'Scene 12: Arrival Information',
+    sentence:'<w>Estimated arrival time</w> is 8:45 PM local time.',
+    vocab:[
+      {num:'24',en:'Estimated Arrival Time',th:'เวลาถึงโดยประมาณ',eg:'ETA is 8:45 PM.'},
+    ]
+  },
+  {
+    illus:`<svg viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Pleasant journey - airplane sunset -->
+  <rect width="160" height="120" rx="8" fill="#040d18"/>
+  <!-- Sky gradient -->
+  <rect x="0" y="0" width="160" height="80" rx="8" fill="url(#sunset)"/>
+  <!-- Clouds -->
+  <ellipse cx="30" cy="30" rx="25" ry="12" fill="rgba(255,150,80,.2)"/>
+  <ellipse cx="50" cy="25" rx="20" ry="10" fill="rgba(255,180,100,.15)"/>
+  <ellipse cx="130" cy="35" rx="22" ry="10" fill="rgba(255,150,80,.2)"/>
+  <!-- Airplane -->
+  <g transform="translate(45,40) rotate(-8)">
+    <ellipse cx="35" cy="8" rx="35" ry="7" fill="#e8f4ff"/>
+    <ellipse cx="35" cy="8" rx="33" ry="5" fill="white"/>
+    <!-- Wings -->
+    <polygon points="20,8 5,30 50,10" fill="#d0e8ff"/>
+    <polygon points="50,8 55,25 70,8" fill="#d0e8ff"/>
+    <!-- Tail -->
+    <polygon points="60,8 70,0 70,8" fill="#d0e8ff"/>
+    <!-- Windows -->
+    <circle cx="25" cy="6" r="2.5" fill="#87ceeb" opacity=".8"/>
+    <circle cx="33" cy="5" r="2.5" fill="#87ceeb" opacity=".8"/>
+    <circle cx="41" cy="5" r="2.5" fill="#87ceeb" opacity=".8"/>
+    <!-- Airline stripe -->
+    <rect x="2" y="9" width="58" height="3" rx="1" fill="#00c8ff" opacity=".6"/>
+  </g>
+  <!-- Ground/horizon -->
+  <rect x="0" y="80" width="160" height="40" rx="0" fill="#040d18"/>
+  <rect x="0" y="78" width="160" height="6" fill="rgba(251,191,36,.15)"/>
+  <!-- Terminal silhouette -->
+  <rect x="10" y="60" width="20" height="22" fill="#040d18"/>
+  <rect x="8" y="58" width="24" height="6" fill="#040d18"/>
+  <rect x="5" y="72" width="30" height="10" fill="#040d18"/>
+  <!-- Thank you text -->
+  <text x="80" y="95" text-anchor="middle" fill="#fbbf24" font-size="11" font-family="Bebas Neue,sans-serif" letter-spacing="2">PLEASANT JOURNEY</text>
+  <text x="80" y="108" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="8" font-family="Sarabun,sans-serif">การเดินทางที่ราบรื่น</text>
+  <defs>
+    <linearGradient id="sunset" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1929"/>
+      <stop offset="0.5" stop-color="#1a3a5c"/>
+      <stop offset="1" stop-color="#7c3d12" stop-opacity=".5"/>
+    </linearGradient>
+  </defs>
+</svg>`,
+    context:'Scene 13: Farewell & Safe Journey',
+    sentence:'Thank you for flying with us and have a <w>pleasant journey</w>.',
+    vocab:[
+      {num:'25',en:'Pleasant Journey',th:'การเดินทางที่ราบรื่น / โดยสวัสดิภาพ',eg:'Have a pleasant journey!'},
+    ]
+  },
+];
+
+// ── STATE ──
+let state = 'cover'; // cover | lesson | review | thanks
+let sceneIdx = 0;
+let phase = 'sentence'; // sentence | word-en | word-th
+let wordIdx = 0;
+const collected = [];
+
+// ── RENDER ──
+function render() {
+  if(state === 'cover') { document.getElementById('coverOverlay').style.display='flex'; return; }
+  document.getElementById('coverOverlay').style.display='none';
+
+  const scene = SCENES[sceneIdx];
+
+  // Scene info
+  document.getElementById('sceneNum').textContent = `SCENE ${String(sceneIdx+1).padStart(2,'0')}/13`;
+  document.getElementById('sceneIllus').innerHTML = scene.illus;
+  document.getElementById('sceneCtx').textContent = scene.context;
+
+  // Sentence
+  const nowIdx = phase === 'sentence' ? -1 : wordIdx;
+  document.getElementById('sentenceBox').innerHTML = buildSentence(scene.sentence, nowIdx, collected.length);
+
+  // Vocab panel
+  const panel = document.getElementById('vocabPanel');
+  panel.innerHTML = '';
+
+  if(phase === 'sentence') {
+    panel.innerHTML = '<div style="font-size:clamp(14px,2vw,18px);color:var(--dim);text-align:center;letter-spacing:.06em;padding:20px">กด <strong style="color:var(--accent)">ถัดไป</strong> เพื่อเริ่มเรียนคำศัพท์</div>';
+  } else {
+    const v = scene.vocab[wordIdx];
+    const card = document.createElement('div');
+    card.className = 'vocab-card';
+    card.id = 'currentCard';
+    card.innerHTML = `
+      <div class="vc-num">${v.num}</div>
+      <div class="vc-en">${v.en}</div>
+      ${phase === 'word-th' ? `<div class="vc-th">${v.th}</div><div class="vc-eg show">"${v.eg}"</div>` : ''}
+    `;
+    panel.appendChild(card);
+  }
+
+  // Step info & counter
+  const total = collected.length;
+  document.getElementById('vocabDone').textContent = total;
+  document.getElementById('bankCount').textContent = total;
+  document.getElementById('progFill').style.width = (total/25*100)+'%';
+
+  if(phase === 'sentence') document.getElementById('stepInfo').textContent = `ฉาก ${sceneIdx+1}/13`;
+  else if(phase === 'word-en') document.getElementById('stepInfo').textContent = `คำที่ ${wordIdx+1}/${scene.vocab.length}`;
+  else document.getElementById('stepInfo').textContent = `กดเพื่อเก็บคำ`;
+
+  document.getElementById('prevBtn').disabled = sceneIdx===0 && phase==='sentence';
+}
+
+function buildSentence(raw, nowIdx, passedCount) {
+  let i = -1;
+  return raw.replace(/<w>(.*?)<\/w>/g, (_,w)=>{
+    i++;
+    if(i === nowIdx) return `<span class="hl-now">${w}</span>`;
+    return `<span class="hl">${w}</span>`;
+  });
+}
+
+// ── NEXT ──
+function next() {
+  if(state === 'cover') { state='lesson'; render(); return; }
+  if(state === 'review') { showThanks(); return; }
+  if(state === 'thanks') return;
+
+  const scene = SCENES[sceneIdx];
+
+  if(phase === 'sentence') {
+    phase = 'word-en'; wordIdx = 0; render();
+  } else if(phase === 'word-en') {
+    phase = 'word-th'; render();
+  } else { // word-th → collect → advance
+    flyToBank(scene.vocab[wordIdx]);
+    setTimeout(()=>{
+      if(wordIdx < scene.vocab.length - 1) {
+        wordIdx++; phase = 'word-en'; render();
+      } else if(sceneIdx < SCENES.length - 1) {
+        sceneIdx++; phase = 'sentence'; wordIdx = 0; render();
+      } else {
+        state = 'review'; showReview();
+      }
+    }, 650);
+  }
+}
+
+// ── PREV ──
+function prev() {
+  if(state !== 'lesson') return;
+  if(phase === 'word-th') { phase = 'word-en'; render(); }
+  else if(phase === 'word-en' && wordIdx > 0) { wordIdx--; phase = 'word-th'; render(); }
+  else if(phase === 'word-en' && wordIdx === 0) { phase = 'sentence'; render(); }
+  else if(phase === 'sentence' && sceneIdx > 0) { sceneIdx--; const s=SCENES[sceneIdx]; wordIdx=s.vocab.length-1; phase='word-th'; render(); }
+}
+
+// ── FLY TO BANK ──
+function flyToBank(v) {
+  if(!collected.includes(v.en)) collected.push(v.en);
+  document.getElementById('vocabDone').textContent = collected.length;
+  document.getElementById('bankCount').textContent = collected.length;
+  document.getElementById('progFill').style.width = (collected.length/25*100)+'%';
+
+  const card = document.getElementById('currentCard');
+  const bankEl = document.getElementById('bankCounter');
+  if(!card || !bankEl) return;
+
+  const cr = card.getBoundingClientRect();
+  const br = bankEl.getBoundingClientRect();
+
+  const fly = document.createElement('div');
+  fly.className = 'fly-card';
+  fly.textContent = v.en;
+  fly.style.cssText = `left:${cr.left}px;top:${cr.top}px;width:${cr.width}px;height:${cr.height}px;font-size:13px`;
+  document.body.appendChild(fly);
+
+  requestAnimationFrame(()=>{
+    requestAnimationFrame(()=>{
+      fly.style.left = br.left + 'px';
+      fly.style.top = br.top + 'px';
+      fly.style.width = '80px';
+      fly.style.height = '30px';
+      fly.style.fontSize = '10px';
+      fly.style.opacity = '0';
+    });
+  });
+  setTimeout(()=>fly.remove(), 700);
+}
+
+// ── REVIEW ──
+function showReview() {
+  state = 'review';
+  const ov = document.getElementById('reviewOverlay');
+  ov.classList.add('show');
+  const grid = document.getElementById('reviewGrid');
+  grid.innerHTML = '';
+  ALL_VOCAB.forEach((v,i) => {
+    const tag = document.createElement('div');
+    tag.className = 'review-tag';
+    tag.style.animationDelay = (i*0.05)+'s';
+    tag.innerHTML = `<div class="rt-num">${v.num}</div><div class="rt-en">${v.en}</div><div class="rt-th">${v.th}</div>`;
+    grid.appendChild(tag);
+  });
+}
+
+function openReview() {
+  if(collected.length === 0) return;
+  const ov = document.getElementById('reviewOverlay');
+  ov.classList.toggle('show');
+}
+
+function showThanks() {
+  document.getElementById('reviewOverlay').classList.remove('show');
+  state = 'thanks';
+  document.getElementById('thanksOverlay').classList.add('show');
+}
+
+function restart() {
+  state='cover'; sceneIdx=0; phase='sentence'; wordIdx=0;
+  collected.length=0;
+  document.getElementById('thanksOverlay').classList.remove('show');
+  document.getElementById('reviewOverlay').classList.remove('show');
+  document.getElementById('coverOverlay').style.display='flex';
+  document.getElementById('vocabDone').textContent='0';
+  document.getElementById('bankCount').textContent='0';
+  document.getElementById('progFill').style.width='0%';
+}
+
+// ── EVENTS ──
+document.getElementById('nextBtn').addEventListener('click', next);
+document.getElementById('prevBtn').addEventListener('click', prev);
+document.getElementById('nextBtn').addEventListener('touchend', e=>{e.preventDefault();next();});
+document.getElementById('prevBtn').addEventListener('touchend', e=>{e.preventDefault();prev();});
+document.getElementById('coverBtn').addEventListener('click', next);
+document.getElementById('coverBtn').addEventListener('touchend', e=>{e.preventDefault();next();});
+document.getElementById('reviewNextBtn').addEventListener('click', showThanks);
+document.getElementById('reviewNextBtn').addEventListener('touchend', e=>{e.preventDefault();showThanks();});
+document.addEventListener('keydown', e=>{
+  if(e.key==='ArrowRight'||e.key===' ') next();
+  if(e.key==='ArrowLeft') prev();
+});
+
+// Swipe
+let sx=0;
+document.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
+document.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-sx;
+  if(Math.abs(dx)>60&&!e.target.closest('#coverOverlay')&&!e.target.closest('#reviewOverlay')&&!e.target.closest('#thanksOverlay'))
+    dx<0?next():prev();
+});
+</script>
+</body>
+</html>
